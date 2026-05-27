@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boîte Pro</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #6c7891;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #b45309;
+      --border: #dbe4f0;
+      --shadow: 0 20px 45px rgba(20, 35, 70, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32%),
+        linear-gradient(135deg, #f6f9ff 0%, #eef4ff 48%, #f9fbff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 34px 20px 14px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 26px;
+      box-shadow: 0 15px 30px rgba(37, 99, 235, .28);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin: 12px auto 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 26px auto 50px;
+      display: grid;
+      grid-template-columns: .9fr 1.35fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(219, 228, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.success {
+      color: #166534;
+      border-color: #bbf7d0;
+      background: #ecfdf5;
+    }
+
+    .badge.warning {
+      color: var(--warning);
+      border-color: #fed7aa;
+      background: #fff7ed;
+    }
+
+    form, .card-body, .inbox-body { padding: 24px; }
+
+    .company-preview {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 16px;
+      border-radius: 19px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: white;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+    }
+
+    .company-preview strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .company-preview span { color: var(--muted); font-size: 14px; word-break: break-word; }
+
+    .info-box {
+      padding: 14px;
+      border-radius: 15px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      line-height: 1.45;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      background: #fbfdff;
+      color: var(--text);
+      outline: none;
+      transition: border .2s, box-shadow .2s, background .2s;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      background: white;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 7px;
+      line-height: 1.4;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 13px 17px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform .16s, box-shadow .16s, background .16s, opacity .16s;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:disabled { cursor: not-allowed; opacity: .65; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 12px 22px rgba(37, 99, 235, .25);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #eef4ff;
+      color: var(--primary);
+      border: 1px solid #c7d8ff;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: var(--danger);
+      border: 1px solid #fecdd3;
+    }
+
+    .notice {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .notice.show { display: block; }
+    .notice.success { background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; }
+    .notice.error { background: #fff1f2; color: #991b1b; border: 1px solid #fecdd3; }
+    .notice.warning { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      box-shadow: none;
+    }
+
+    .tab.active {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search { max-width: 330px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+
+    .stat strong { display: block; font-size: 24px; margin-bottom: 3px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .message-list { display: grid; gap: 12px; }
+
+    .message {
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fbfdff;
+      padding: 16px;
+      position: relative;
+    }
+
+    .message.unread {
+      border-color: #93c5fd;
+      background: #f5f9ff;
+    }
+
+    .message-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .message h3 { margin: 0 0 4px; font-size: 16px; }
+
+    .message-meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .message-text {
+      margin: 12px 0;
+      line-height: 1.55;
+      color: #27334d;
+      white-space: pre-wrap;
+    }
+
+    .message-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .empty {
+      border: 1px dashed #b8c6d9;
+      border-radius: 18px;
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
+      background: #fbfdff;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 0 20px 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .row, .stats { grid-template-columns: 1fr; }
+      .card-header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="headerInitials">BP</div>
+    <h1 id="headerCompany">Boîte Pro</h1>
+    <p class="subtitle">
+      Envoyez votre message directement à l'entreprise. L'administrateur peut se connecter pour consulter la boîte de réception en ligne.
+    </p>
+  </header>
+
+  <main class="app">
+    <section class="card">
+      <div class="card-header">
+        <h2>Contact entreprise</h2>
+        <span class="badge success">Public</span>
+      </div>
+
+      <div class="card-body">
+        <div class="company-preview">
+          <div class="avatar" id="companyInitials">BP</div>
+          <div>
+            <strong id="previewCompany">Votre Compagnie</strong>
+            <span id="previewEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="92f1fdfce6f3f1e6d2f1fdffe2f3f5fcfbf7bcf1fdff">[email&#160;protected]</a></span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          Remplissez le formulaire ci-dessous. Votre message sera enregistré dans la boîte de réception de l'administrateur.
+        </div>
+      </div>
+
+      <div class="card-header">
+        <h2>Envoyer un message</h2>
+        <span class="badge" id="backendStatus">Connexion...</span>
+      </div>
+
+      <form id="messageForm">
+        <div class="row">
+          <div class="field">
+            <label for="senderName">Nom complet</label>
+            <input id="senderName" type="text" placeholder="Votre nom" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="senderEmail">Votre email</label>
+            <input id="senderEmail" type="email" placeholder="vous@email.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">Sujet</label>
+          <input id="subject" type="text" placeholder="Sujet du message" required />
+        </div>
+
+        <div class="field">
+          <label for="messageText">Message</label>
+          <textarea id="messageText" placeholder="Écrivez votre message ici..." required></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="sendButton" type="submit">Envoyer le message</button>
+          <button class="btn-secondary" id="fillDemo" type="button">Remplir un exemple</button>
+        </div>
+        <div class="notice" id="messageNotice"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Boîte de réception admin</h2>
+        <span class="badge" id="unreadBadge">0 non lu</span>
+      </div>
+
+      <div id="loginPanel" class="card-body">
+        <div class="info-box">
+          Connectez-vous avec le compte admin créé dans Supabase pour voir les messages reçus.
+        </div>
+        <div class="field">
+          <label for="adminEmail">Email admin</label>
+          <input id="adminEmail" type="email" placeholder="admin@compagnie.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="adminPassword">Mot de passe</label>
+          <input id="adminPassword" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="loginButton" type="button">Se connecter</button>
+        </div>
+        <div class="notice" id="loginNotice"></div>
+      </div>
+
+      <div id="inboxPanel" class="hidden">
+        <div class="tabs">
+          <button class="tab active" data-filter="all" type="button">Tous</button>
+          <button class="tab" data-filter="unread" type="button">Non lus</button>
+          <button class="tab" data-filter="read" type="button">Lus</button>
+        </div>
+
+        <div class="inbox-body">
+          <div class="toolbar">
+            <div class="badge success" id="adminConnected">Connecté</div>
+            <button class="btn-danger" id="logoutButton" type="button">Déconnexion</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong id="totalCount">0</strong><span>Total messages</span></div>
+            <div class="stat"><strong id="unreadCount">0</strong><span>Non lus</span></div>
+            <div class="stat"><strong id="readCount">0</strong><span>Lus</span></div>
+          </div>
+
+          <div class="toolbar">
+            <input class="search" id="searchInput" type="search" placeholder="Rechercher un message..." />
+            <div class="btn-row" style="margin:0">
+              <button class="btn-secondary" id="refreshMessages" type="button">Actualiser</button>
+              <button class="btn-secondary" id="exportMessages" type="button">Exporter JSON</button>
+            </div>
+          </div>
+
+          <div class="message-list" id="messageList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Site compatible GitHub Pages + Supabase. Ne mettez jamais une clé Supabase service_role dans le navigateur.
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const config = window.APP_CONFIG || {};
+    let supabaseClient = null;
+    let currentFilter = 'all';
+    let messages = [];
+    let isAdminConnected = false;
+
+    const els = {
+      headerInitials: document.getElementById('headerInitials'),
+      headerCompany: document.getElementById('headerCompany'),
+      companyInitials: document.getElementById('companyInitials'),
+      previewCompany: document.getElementById('previewCompany'),
+      previewEmail: document.getElementById('previewEmail'),
+      backendStatus: document.getElementById('backendStatus'),
+      messageForm: document.getElementById('messageForm'),
+      senderName: document.getElementById('senderName'),
+      senderEmail: document.getElementById('senderEmail'),
+      subject: document.getElementById('subject'),
+      messageText: document.getElementById('messageText'),
+      sendButton: document.getElementById('sendButton'),
+      messageNotice: document.getElementById('messageNotice'),
+      fillDemo: document.getElementById('fillDemo'),
+      loginPanel: document.getElementById('loginPanel'),
+      inboxPanel: document.getElementById('inboxPanel'),
+      adminEmail: document.getElementById('adminEmail'),
+      adminPassword: document.getElementById('adminPassword'),
+      loginButton: document.getElementById('loginButton'),
+      loginNotice: document.getElementById('loginNotice'),
+      logoutButton: document.getElementById('logoutButton'),
+      adminConnected: document.getElementById('adminConnected'),
+      messageList: document.getElementById('messageList'),
+      searchInput: document.getElementById('searchInput'),
+      refreshMessages: document.getElementById('refreshMessages'),
+      exportMessages: document.getElementById('exportMessages'),
+      totalCount: document.getElementById('totalCount'),
+      unreadCount: document.getElementById('unreadCount'),
+      readCount: document.getElementById('readCount'),
+      unreadBadge: document.getElementById('unreadBadge')
+    };
+
+    function getInitials(name) {
+      return (name || 'Boîte Pro')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(word => word[0]?.toUpperCase() || '')
+        .join('') || 'BP';
+    }
+
+    function isSupabaseConfigured() {
+      return Boolean(
+        config.supabaseUrl &&
+        config.supabaseAnonKey &&
+        !config.supabaseUrl.includes('VOTRE-PROJET') &&
+        !config.supabaseAnonKey.includes('VOTRE_CLE') &&
+        window.supabase
+      );
+    }
+
+    function initCompany() {
+      const companyName = config.companyName || 'Votre Compagnie';
+      const companyEmail = config.companyEmail || 'contact@compagnie.com';
+      const initials = getInitials(companyName);
+
+      document.title = `${companyName} - Boîte Pro`;
+      els.headerCompany.textContent = companyName;
+      els.previewCompany.textContent = companyName;
+      els.previewEmail.textContent = companyEmail;
+      els.headerInitials.textContent = initials;
+      els.companyInitials.textContent = initials;
+    }
+
+    function initBackend() {
+      if (isSupabaseConfigured()) {
+        supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+        els.backendStatus.textContent = 'En ligne';
+        els.backendStatus.classList.add('success');
+        checkSession();
+      } else {
+        els.backendStatus.textContent = 'Non configuré';
+        els.backendStatus.classList.add('warning');
+        showNotice(els.messageNotice, 'Supabase n’est pas encore configuré. Les vrais messages en ligne fonctionneront après la configuration.', 'warning');
+      }
+    }
+
+    function showNotice(element, text, type = 'success') {
+      element.textContent = text;
+      element.className = `notice show ${type}`;
+      setTimeout(() => element.classList.remove('show'), 5200);
+    }
+
+    function escapeHTML(value) {
+      return String(value || '').replace(/[&<>'"]/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
+      }[char]));
+    }
+
+    function formatDate(dateString) {
+      return new Intl.DateTimeFormat('fr-FR', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }).format(new Date(dateString));
+    }
+
+    async function checkSession() {
+      if (!supabaseClient) return;
+      const { data } = await supabaseClient.auth.getSession();
+      isAdminConnected = Boolean(data.session);
+      updateAuthUI(data.session?.user?.email || 'Admin');
+      if (isAdminConnected) await loadMessages();
+    }
+
+    function updateAuthUI(email = 'Admin') {
+      if (isAdminConnected) {
+        els.loginPanel.classList.add('hidden');
+        els.inboxPanel.classList.remove('hidden');
+        els.adminConnected.textContent = `Connecté : ${email}`;
+      } else {
+        els.loginPanel.classList.remove('hidden');
+        els.inboxPanel.classList.add('hidden');
+        messages = [];
+        renderMessages();
+      }
+    }
+
+    async function sendMessage(payload) {
+      if (!supabaseClient) {
+        throw new Error('Supabase n’est pas configuré. Remplissez config.js avec votre URL et votre clé anon.');
+      }
+
+      const { error } = await supabaseClient
+        .from('messages')
+        .insert([payload]);
+
+      if (error) throw error;
+    }
+
+    async function loadMessages() {
+      if (!supabaseClient || !isAdminConnected) return;
+
+      els.messageList.innerHTML = '<div class="empty">Chargement des messages...</div>';
+
+      const { data, error } = await supabaseClient
+        .from('messages')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        messages = [];
+        renderMessages();
+        showNotice(els.loginNotice, `Impossible de charger les messages : ${error.message}`, 'error');
+        return;
+      }
+
+      messages = data || [];
+      renderMessages();
+    }
+
+    function filteredMessages() {
+      const search = els.searchInput.value.trim().toLowerCase();
+      return messages
+        .filter(msg => {
+          if (currentFilter === 'unread') return !msg.is_read;
+          if (currentFilter === 'read') return msg.is_read;
+          return true;
+        })
+        .filter(msg => {
+          if (!search) return true;
+          return [msg.sender_name, msg.sender_email, msg.subject, msg.message]
+            .join(' ')
+            .toLowerCase()
+            .includes(search);
+        });
+    }
+
+    function renderStats() {
+      const unread = messages.filter(msg => !msg.is_read).length;
+      const read = messages.length - unread;
+      els.totalCount.textContent = messages.length;
+      els.unreadCount.textContent = unread;
+      els.readCount.textContent = read;
+      els.unreadBadge.textContent = `${unread} non lu${unread > 1 ? 's' : ''}`;
+    }
+
+    function renderMessages() {
+      renderStats();
+      const items = filteredMessages();
+
+      if (!isAdminConnected) return;
+
+      if (!items.length) {
+        els.messageList.innerHTML = `
+          <div class="empty">
+            <strong>Aucun message à afficher.</strong><br>
+            Les nouveaux messages apparaîtront ici.
+          </div>
+        `;
+        return;
+      }
+
+      els.messageList.innerHTML = items.map(msg => `
+        <article class="message ${msg.is_read ? '' : 'unread'}">
+          <div class="message-top">
+            <div>
+              <h3>${escapeHTML(msg.subject)}</h3>
+              <div class="message-meta">
+                De ${escapeHTML(msg.sender_name)} &lt;${escapeHTML(msg.sender_email)}&gt;<br>
+                ${formatDate(msg.created_at)}
+              </div>
+            </div>
+            <span class="badge ${msg.is_read ? '' : 'success'}">${msg.is_read ? 'Lu' : 'Non lu'}</span>
+          </div>
+          <p class="message-text">${escapeHTML(msg.message)}</p>
+          <div class="message-actions">
+            <button class="mini-btn btn-secondary" onclick="toggleRead('${msg.id}', ${msg.is_read ? 'false' : 'true'})" type="button">
+              Marquer comme ${msg.is_read ? 'non lu' : 'lu'}
+            </button>
+            <button class="mini-btn btn-secondary" onclick="replyByEmail('${msg.id}')" type="button">Répondre</button>
+            <button class="mini-btn btn-danger" onclick="deleteMessage('${msg.id}')" type="button">Supprimer</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.toggleRead = async function(id, newValue) {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient
+        .from('messages')
+        .update({ is_read: newValue })
+        .eq('id', id);
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+      await loadMessages();
+    };
+
+    window.deleteMessage = async function(id) {
+      if (!confirm('Supprimer ce message ?')) return;
+      if (!supabaseClient) return;
+
+      const { error } = await supabaseClient
+        .from('messages')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+      await loadMessages();
+    };
+
+    window.replyByEmail = function(id) {
+      const msg = messages.find(item => item.id === id);
+      if (!msg) return;
+      const subject = encodeURIComponent(`Re: ${msg.subject}`);
+      const body = encodeURIComponent(`Bonjour ${msg.sender_name},\n\nMerci pour votre message.\n\nCordialement,\n${config.companyName || 'Votre Compagnie'}`);
+      window.location.href = `mailto:${msg.sender_email}?subject=${subject}&body=${body}`;
+    };
+
+    els.messageForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const payload = {
+        company_name: config.companyName || 'Votre Compagnie',
+        recipient_email: config.companyEmail || 'contact@compagnie.com',
+        sender_name: els.senderName.value.trim(),
+        sender_email: els.senderEmail.value.trim(),
+        subject: els.subject.value.trim(),
+        message: els.messageText.value.trim()
+      };
+
+      if (!payload.sender_name || !payload.sender_email || !payload.subject || !payload.message) {
+        showNotice(els.messageNotice, 'Veuillez remplir tous les champs du message.', 'error');
+        return;
+      }
+
+      els.sendButton.disabled = true;
+      els.sendButton.textContent = 'Envoi...';
+
+      try {
+        await sendMessage(payload);
+        els.messageForm.reset();
+        showNotice(els.messageNotice, 'Message envoyé avec succès. Merci !', 'success');
+        if (isAdminConnected) await loadMessages();
+      } catch (error) {
+        showNotice(els.messageNotice, error.message || 'Erreur pendant l’envoi du message.', 'error');
+      } finally {
+        els.sendButton.disabled = false;
+        els.sendButton.textContent = 'Envoyer le message';
+      }
+    });
+
+    els.fillDemo.addEventListener('click', () => {
+      els.senderName.value = 'Jean Baptiste';
+      els.senderEmail.value = 'jean@example.com';
+      els.subject.value = 'Demande de service';
+      els.messageText.value = 'Bonjour, je souhaite obtenir plus d\'informations sur vos services. Pouvez-vous me contacter cette semaine ?';
+    });
+
+    els.loginButton.addEventListener('click', async () => {
+      if (!supabaseClient) {
+        showNotice(els.loginNotice, 'Supabase n’est pas encore configuré dans config.js.', 'error');
+        return;
+      }
+
+      const email = els.adminEmail.value.trim();
+      const password = els.adminPassword.value;
+
+      if (!email || !password) {
+        showNotice(els.loginNotice, 'Veuillez entrer votre email admin et votre mot de passe.', 'error');
+        return;
+      }
+
+      els.loginButton.disabled = true;
+      els.loginButton.textContent = 'Connexion...';
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      els.loginButton.disabled = false;
+      els.loginButton.textContent = 'Se connecter';
+
+      if (error) {
+        showNotice(els.loginNotice, error.message, 'error');
+        return;
+      }
+
+      isAdminConnected = true;
+      updateAuthUI(data.user.email);
+      await loadMessages();
+    });
+
+    els.logoutButton.addEventListener('click', async () => {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      isAdminConnected = false;
+      updateAuthUI();
+    });
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderMessages();
+      });
+    });
+
+    els.searchInput.addEventListener('input', renderMessages);
+    els.refreshMessages.addEventListener('click', loadMessages);
+
+    els.exportMessages.addEventListener('click', () => {
+      const data = JSON.stringify({ company: config.companyName, exportedAt: new Date().toISOString(), messages }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'boite-pro-messages.json';
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    initCompany();
+    initBackend();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a02582d36ba22af6',t:'MTc3OTg5MDA2MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
